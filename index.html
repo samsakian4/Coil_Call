@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1426">
-<meta name="description" content="ماشین‌حساب وزن فویل آلومینیوم، لوله آهنی و شین بک‌آپ">
+<meta name="description" content="ماشین‌حساب وزن فویل آلومینیوم، لوله آهنی و شیم بک‌آپ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -146,6 +146,39 @@ main{max-width:980px;margin:0 auto;padding:14px 14px 110px}
 .nav-item.active{color:var(--orange)}
 .nav-item:active{background:var(--surface-2)}
 
+
+/* ---------- v3: photographic imagery ---------- */
+.hero{padding:0;min-height:190px;background:linear-gradient(135deg,#17294a,#0B1426)}
+.hero::before{background:linear-gradient(270deg,#0e1b33 0%,rgba(14,27,51,.92) 34%,rgba(14,27,51,.35) 62%,transparent 85%);-webkit-mask-image:none;mask-image:none;z-index:1}
+.hero::after{display:none}
+.hero-img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;z-index:0}
+.hero-text{margin-inline-end:auto;padding:24px 18px;max-width:58%;z-index:2}
+.hero-title{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero-sub{color:#cfd9e8}
+.card{background:linear-gradient(160deg,#1c3157,#14233D)}
+.art{filter:none;object-fit:contain;height:auto}
+.art-al{width:68px;height:68px}
+.menu-al .art{width:64px;height:64px;margin-top:0;align-self:center}
+.menu-fe .art{width:128px;height:auto}
+.menu-plate .art{width:150px;height:auto}
+.menu-plate .card{padding-inline-start:0}
+.page-head .art-al{width:76px;height:76px}
+.page-head .art-fe{width:110px}.page-head .art-plate{width:120px}
+.brand{padding:4px 2px 14px}.brand img{display:block;width:100%;height:auto}
+.brandbar{display:flex;justify-content:center;padding:4px 8px 14px}.brandbar img{height:38px;width:auto;max-width:100%}
+.side-promo{background:linear-gradient(180deg,#0a1224 0%,transparent 35%),url(city.jpg) center/cover;margin:auto -14px -18px;padding:90px 22px 22px;position:relative}
+.side-promo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a1224 5%,rgba(10,18,36,.1) 45%,rgba(10,18,36,.85));z-index:0}
+.side-promo{z-index:0}.side-promo>*{position:relative}
+@media (min-width:900px){
+  .hero{min-height:260px}.hero-text{padding:40px 40px;max-width:52%}
+  .hero-img{height:100%;width:auto}
+  .menu-al .art{width:96px;height:96px}
+  .menu-fe .art{width:190px}.menu-plate .art{width:230px}
+  .card{min-height:130px}
+  .page-head .art-al{width:92px;height:92px}
+}
+@media (max-width:360px){.hero-text{max-width:62%}}
+
 /* ---------- animation ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -193,6 +226,15 @@ main{max-width:980px;margin:0 auto;padding:14px 14px 110px}
   .calc-view main{max-width:1000px}
 }
 
+/* v3 final overrides */
+@media (min-width:900px){.brandbar{display:none}}
+.hero-img{-webkit-mask-image:linear-gradient(to right,#000 62%,transparent 100%);mask-image:linear-gradient(to right,#000 62%,transparent 100%)}
+@media (min-width:900px){
+  .menu-al .art{width:100px;height:100px}
+  .menu-fe .art{width:200px;height:auto}
+  .menu-plate .art{width:240px;height:auto}
+  .page-head .art-al{width:92px;height:92px}
+}
 </style>
 </head>
 <body>
@@ -244,7 +286,7 @@ main{max-width:980px;margin:0 auto;padding:14px 14px 110px}
 </svg>
 <div class="shell">
   <aside class="side" aria-label="منوی اصلی">
-    <div class="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><use href="#i-mark"/></svg><span>ماشین‌حساب<br>خط تولید<small>صنعت آلومینیوم</small></span></div>
+    <div class="brand"><img src="logo-omid.png" alt="Omid Alborz Steel &amp; Aluminium Complex"></div>
     <a class="side-item active" href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>همه محاسبات</a>
     <button class="side-item" type="button" data-open-history><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/></svg>تاریخچه</button>
     <a class="side-item" href="https://t.me/Samsakian" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>پشتیبانی تلگرام</a>
@@ -294,7 +336,7 @@ const CALCS = [
     type:'coil', od:152, density:AL },
   { id:'pipe-steel', group:'لوله آهنی', metal:'fe', tag:'ST37', title:'وزن لوله آهنی', sub:'قطر داخلی ۷۶ یا ۱۵۲، فولاد ST37',
     type:'pipe' },
-  { id:'backup-plate', group:'شین', metal:'plate', tag:'شین', title:'ضخامت شین زیر یک‌آپ‌رول', sub:'قطر بک‌آپ پایین و ورک رول',
+  { id:'backup-plate', group:'شیم', metal:'plate', tag:'شیم', title:'ضخامت شیم زیر بک‌آپ رول', sub:'قطر بک‌آپ پایین و ورک رول',
     type:'plate' },
 ];
 
@@ -342,15 +384,15 @@ function renderHistory(){
 /* ---- views ---- */
 const app = $('#app'), title = $('#title'), back = $('#back');
 
-const ICON = { al:'i-coil', fe:'i-pipe', plate:'i-sheet' };
-const art = (metal, cls = '') => `<svg class="art ${cls}" viewBox="0 0 120 100" aria-hidden="true"><use href="#${ICON[metal]}"/></svg>`;
+const ICON = { al:'coil-a.png', fe:'pipes.png', plate:'sheet.png' };
+const art = (metal, cls = '') => `<img class="art art-${metal} ${cls}" src="${ICON[metal]}" alt="" decoding="async">`;
 
 function home(){
   title.textContent = 'ماشین‌حساب خط تولید';
   back.hidden = true;
-  let html = `<section class="hero">
+  let html = `<div class="brandbar"><img src="logo-omid.png" alt="Omid Alborz Steel &amp; Aluminium Complex"></div><section class="hero">
       <div class="hero-text"><h2 class="hero-title">ماشین‌حساب خط تولید</h2><p class="hero-sub">محاسبهٔ سریع و دقیق تولید و راندمان</p></div>
-      <svg class="hero-art" viewBox="0 0 120 100" aria-hidden="true"><use href="#i-coil"/></svg>
+      <img class="hero-img" src="hero.jpg" alt="" decoding="async">
     </section>`;
   const groups = [];
   for (const c of CALCS){

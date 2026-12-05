@@ -1,7 +1,7 @@
-const CACHE = 'coil-calc-v2';
+const CACHE = 'coil-calc-v6';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png'];
-const OPTIONAL = [];
+const OPTIONAL = ['hero.jpg','coil-a.png','pipes.png','sheet.png','logo-omid.png','city.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
