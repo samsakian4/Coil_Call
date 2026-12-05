@@ -3,25 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c2530">
+<meta name="theme-color" content="#0B1426">
 <meta name="description" content="ماشین‌حساب وزن فویل آلومینیوم، لوله آهنی و شین بک‌آپ">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>ماشین‌حساب خط تولید</title>
+<style>
+@font-face{font-family:"Vazirmatn";src:local("Vazirmatn"),local("Vazirmatn Variable"),local("Vazir");font-weight:100 900}
+:root{
+  --bg:#0B1426; --surface:#14233D; --surface-2:#1D304E; --orange:#FF7900; --orange-2:#FF9A3D;
+  --blue:#6685AE; --text:#F4F7FC; --text-2:#AAB8CC; --line:rgba(102,133,174,.28);
+  --font:"Vazirmatn","Vazir","IRANSans",Tahoma,"Segoe UI",system-ui,sans-serif;
+  --r:16px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font-family:var(--font);color:var(--text);min-height:100dvh;line-height:1.65;overflow-x:hidden;
+  background:radial-gradient(1200px 500px at 85% -10%,#1b3157 0%,transparent 60%),var(--bg);
+  -webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* ---------- shell ---------- */
+.shell{display:block}
+.col{min-width:0}
+.side{display:none}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;
+  padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));
+  background:rgba(11,20,38,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar h1{flex:1;font-size:1.05rem;font-weight:800;letter-spacing:.2px}
+.icon-btn{background:transparent;border:0;color:var(--text);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font:inherit;transition:background .2s}
+.icon-btn:active{background:var(--surface-2)}
+.icon-btn[hidden]{display:none}
+.icon-btn svg,.nav-item svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:980px;margin:0 auto;padding:14px 14px 110px}
+
+/* ---------- sprites / art ---------- */
+.art{width:64px;height:54px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.go{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--blue);display:grid;place-items:center;color:var(--text);flex:none;transition:.25s var(--ease)}
+.go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:20px 18px;min-height:150px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,#17294a 0%,#0f1d37 55%,#0B1426 100%);border:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(102,133,174,.07) 0 1px,transparent 1px 44px),
+  repeating-linear-gradient(0deg,rgba(102,133,174,.07) 0 1px,transparent 1px 44px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.hero::after{content:"";position:absolute;left:-10%;bottom:-38px;width:75%;height:70px;border-radius:50%;
+  border-top:5px solid var(--orange);transform:rotate(-4deg);filter:drop-shadow(0 0 10px rgba(255,121,0,.6))}
+.hero-text{position:relative;z-index:1}
+.hero-title{font-size:1.55rem;font-weight:900;line-height:1.35}
+.hero-sub{color:var(--text-2);font-size:.9rem;margin-top:4px}
+.hero-art{position:relative;z-index:1;width:150px;height:125px;flex:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+
+/* ---------- home cards ---------- */
+.grp{margin-top:20px}
+.group{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:800;margin:0 2px 10px}
+.group::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--orange);box-shadow:0 0 10px rgba(255,121,0,.55)}
+.menu{list-style:none;padding:0;display:grid;gap:10px}
+.menu-al{grid-template-columns:1fr 1fr}
+.card{position:relative;display:flex;align-items:center;gap:10px;text-decoration:none;min-height:104px;padding:12px;border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid var(--line);
+  box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.card:active{transform:scale(.97);border-color:var(--orange)}
+.card-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.card .name{font-weight:800;font-size:1rem;line-height:1.35}
+.card .sub{font-size:.72rem;color:var(--text-2);line-height:1.5}
+.card .tag{margin-top:2px;font-weight:900;font-size:1.25rem;color:var(--orange);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.menu-al .card{flex-direction:row}
+.menu-al .go{position:absolute;left:10px;bottom:10px;width:28px;height:28px}
+.menu-al .art{width:52px;height:44px;align-self:flex-start;margin-top:4px}
+.menu-fe .card{border:1.5px solid var(--orange);background:linear-gradient(160deg,#2a2a2e22,#14233D),linear-gradient(135deg,rgba(255,121,0,.2),transparent 60%);box-shadow:0 0 0 1px rgba(255,121,0,.25),0 10px 28px rgba(255,121,0,.18)}
+.menu-fe .tag{background:rgba(255,121,0,.16);border:1px solid rgba(255,121,0,.45);border-radius:8px;padding:0 10px;align-self:flex-start;font-size:1rem}
+.menu-fe .art,.menu-plate .art{width:84px;height:70px}
+.menu-fe .go,.menu-plate .go{order:3}
+.menu-plate .tag{display:none}
+.foot{margin-top:26px;text-align:center;font-size:.82rem;color:var(--text-2)}
+.foot a{color:var(--orange-2);font-weight:700}
+
+/* ---------- calculator page ---------- */
+.page-head{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r);margin-bottom:12px;
+  background:linear-gradient(135deg,#17294a,#0f1d37);border:1px solid var(--line);border-inline-start:5px solid var(--orange)}
+.page-head .art{width:72px;height:60px}
+.ph-title{font-weight:900;font-size:1.2rem;line-height:1.4}
+.ph-sub{font-size:.82rem;color:var(--text-2)}
+.panel{background:linear-gradient(170deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.note{font-size:.82rem;color:var(--text-2);background:rgba(102,133,174,.12);border-radius:10px;padding:9px 12px;margin-bottom:14px;border-inline-start:3px solid var(--blue)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--text-2);font-size:.76rem}
+.input-wrap{display:flex;align-items:stretch;border-radius:12px;overflow:hidden;background:#0c182c;border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.input-wrap:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,121,0,.2)}
+.input-wrap input,.input-wrap select{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:1.3rem;font-weight:700;padding:12px 14px;
+  direction:ltr;text-align:left;font-variant-numeric:tabular-nums;outline:none}
+.input-wrap select{direction:rtl;text-align:right;appearance:none;-webkit-appearance:none;font-size:1.1rem;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23AAB8CC' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center/20px}
+.input-wrap select option{background:#14233D;color:#F4F7FC}
+.input-wrap .unit{display:grid;place-items:center;padding:0 14px;background:rgba(102,133,174,.14);border-inline-start:1.5px solid var(--line);font-size:.8rem;color:var(--text-2);white-space:nowrap}
+.actions{display:flex;gap:10px;margin-top:8px}
+.btn{flex:1;min-height:52px;font-weight:800;font-size:1.05rem;border:0;border-radius:12px;cursor:pointer;color:#1a0d00;
+  background:linear-gradient(180deg,var(--orange-2),var(--orange));box-shadow:0 8px 20px rgba(255,121,0,.35);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:active{transform:translateY(1px) scale(.985);box-shadow:0 3px 10px rgba(255,121,0,.3)}
+.btn.ghost{flex:0 0 auto;padding:0 20px;background:transparent;color:var(--text);border:1.5px solid var(--blue);box-shadow:none}
+.btn.ghost:active{background:var(--surface-2)}
+
+/* result readout */
+.readout{margin-top:16px;position:relative;overflow:hidden;border-radius:var(--r);padding:16px 18px;
+  background:linear-gradient(160deg,#0a1222,#101e36);border:1px solid rgba(255,121,0,.55);box-shadow:0 0 0 1px rgba(255,121,0,.12),0 12px 30px rgba(255,121,0,.16)}
+.readout::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--orange-2),var(--orange))}
+.readout .lbl{font-size:.82rem;color:var(--text-2);font-weight:700}
+.readout .val{direction:ltr;text-align:left;font-size:2.8rem;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-all;
+  background:linear-gradient(180deg,#fff,#ffc08a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .4s var(--ease)}
+.readout .val small{font-size:1rem;font-weight:600;margin-inline-start:8px;color:var(--text-2);-webkit-text-fill-color:var(--text-2)}
+.readout .eq{margin-top:6px;font-size:.74rem;color:var(--text-2);direction:ltr;text-align:left;opacity:.9}
+.readout.empty{border-color:var(--line);box-shadow:none}
+.readout.empty::before{background:var(--blue)}
+.readout.empty .val{animation:none;background:none;color:#46587a;-webkit-text-fill-color:#46587a}
+.readout.bad{border-color:rgba(255,120,100,.6)}
+.readout.bad::before{background:#ff6b5b}
+.readout.bad .val{animation:none;background:none;-webkit-text-fill-color:#ff9a8d;color:#ff9a8d;font-size:1.05rem;font-weight:700;direction:rtl;text-align:right}
+
+/* ---------- history drawer ---------- */
+.drawer{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding-top:env(safe-area-inset-top);animation:fade .25s ease}
+.drawer[hidden]{display:none}
+.drawer-head{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:rgba(11,20,38,.92);backdrop-filter:blur(10px);padding:8px 12px;border-bottom:1px solid var(--line)}
+.drawer-head h2{flex:1;font-size:1rem}
+.text-btn{background:none;border:0;color:var(--orange-2);font:inherit;cursor:pointer;padding:8px}
+#hist-list{list-style:none;padding:10px 14px;max-width:640px;margin:0 auto;display:grid;gap:8px}
+#hist-list li{padding:12px 14px;border-radius:12px;background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid var(--line)}
+#hist-list .row1{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+#hist-list .res{direction:ltr;font-variant-numeric:tabular-nums;color:var(--orange-2)}
+#hist-list .row2{font-size:.78rem;color:var(--text-2)}
+#hist-list li.empty-hist{text-align:center;color:var(--text-2);padding:40px 16px}
+
+/* ---------- bottom nav (mobile) ---------- */
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:space-around;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(15,29,55,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:none;border:0;border-radius:12px;color:var(--text-2);text-decoration:none;font-size:.72rem;cursor:pointer;min-height:52px;justify-content:center}
+.nav-item.active{color:var(--orange)}
+.nav-item:active{background:var(--surface-2)}
+
+/* ---------- animation ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  #app>*{animation:rise .45s var(--ease) both}
+  #app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.1s}#app>*:nth-child(4){animation-delay:.15s}
+  #app>*:nth-child(5){animation-delay:.2s}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (hover:hover){
+  .card:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,121,0,.35)}
+  .card:hover .go{background:var(--orange);border-color:var(--orange);color:#1a0d00}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.ghost:hover,.icon-btn:hover{background:var(--surface-2)}
+  .side-item:hover{background:rgba(102,133,174,.14)}
+}
+@media (max-width:360px){.menu-al .sub{display:none}.hero-title{font-size:1.3rem}.hero-art{width:110px}}
+
+/* ---------- desktop dashboard ---------- */
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:250px 1fr;direction:ltr;min-height:100dvh}
+  .shell>*{direction:rtl}
+  .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh;padding:18px 14px;
+    background:linear-gradient(180deg,#0f1d37,#0a1224);border-inline-end:1px solid var(--line);overflow:hidden}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px;font-weight:900;line-height:1.3}
+  .brand svg{width:40px;height:34px;flex:none}
+  .brand small{display:block;font-weight:500;font-size:.72rem;color:var(--text-2)}
+  .side-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:0;background:none;color:var(--text-2);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:right;width:100%}
+  .side-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .side-item.active{color:#1a0d00;background:linear-gradient(180deg,var(--orange-2),var(--orange));box-shadow:0 8px 20px rgba(255,121,0,.3)}
+  .side-promo{margin-top:auto;padding:18px 8px 6px;font-weight:800;line-height:1.5;position:relative}
+  .side-promo::after{content:"";display:block;margin-top:10px;width:110px;height:10px;border-top:4px solid var(--orange);border-radius:50%}
+  .bottom-nav{display:none}
+  main{padding:20px 28px 40px;max-width:1000px}
+  .hero{min-height:200px;padding:28px 34px}
+  .hero-title{font-size:2.1rem}.hero-sub{font-size:1.05rem}
+  .hero-art{width:240px;height:200px}
+  .menu-al{grid-template-columns:1fr 1fr}
+  .card{min-height:112px;padding:16px 18px}
+  .menu-al .art{width:72px;height:60px}
+  .menu-fe .art,.menu-plate .art{width:120px;height:100px}
+  .card .name{font-size:1.15rem}.card .sub{font-size:.82rem}
+  .page-head,.panel,.readout{max-width:640px}
+  .calc-view main{max-width:1000px}
+}
+
+</style>
 </head>
 <body>
-<header class="bar">
-  <button id="back" class="icon-btn" aria-label="بازگشت" hidden>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
-  </button>
-  <h1 id="title">ماشین‌حساب خط تولید</h1>
-  <button id="hist-btn" class="icon-btn" aria-label="تاریخچه محاسبه‌ها">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
-  </button>
-</header>
-<main id="app"></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fc"/><stop offset=".18" stop-color="#b9c6d6"/><stop offset=".45" stop-color="#e9eff6"/>
+      <stop offset=".7" stop-color="#7c8ca2"/><stop offset="1" stop-color="#4b586b"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".4" cy=".35" r=".8">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c3cedb"/><stop offset="1" stop-color="#7f8ea3"/>
+    </radialGradient>
+    <linearGradient id="hole" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080f"/><stop offset="1" stop-color="#27354d"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9A3D"/><stop offset="1" stop-color="#FF7900"/></linearGradient>
+  </defs>
+  <symbol id="i-coil" viewBox="0 0 120 100">
+    <ellipse cx="38" cy="50" rx="20" ry="40" fill="#5c6a7e"/>
+    <rect x="38" y="10" width="48" height="80" fill="url(#steel)"/>
+    <path d="M38 10 H86 M38 90 H86" stroke="#2c3647" stroke-width=".6" opacity=".5"/>
+    <path d="M52 12v76M66 12v76" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/>
+    <ellipse cx="86" cy="50" rx="20" ry="40" fill="url(#face)" stroke="#8e9db2" stroke-width=".8"/>
+    <ellipse cx="86" cy="50" rx="13" ry="26" fill="none" stroke="#5f6e84" stroke-width=".8" opacity=".7"/>
+    <ellipse cx="86" cy="50" rx="9" ry="18" fill="url(#hole)"/>
+  </symbol>
+  <symbol id="i-pipe" viewBox="0 0 120 100">
+    <g>
+      <rect x="14" y="14" width="64" height="26" fill="url(#steel)"/>
+      <ellipse cx="78" cy="27" rx="9" ry="13" fill="url(#face)" stroke="#8e9db2" stroke-width=".7"/>
+      <ellipse cx="78" cy="27" rx="5.5" ry="8" fill="url(#hole)"/>
+      <rect x="26" y="44" width="64" height="26" fill="url(#steel)"/>
+      <ellipse cx="90" cy="57" rx="9" ry="13" fill="url(#face)" stroke="#8e9db2" stroke-width=".7"/>
+      <ellipse cx="90" cy="57" rx="5.5" ry="8" fill="url(#hole)"/>
+      <rect x="10" y="72" width="64" height="22" fill="url(#steel)"/>
+      <ellipse cx="74" cy="83" rx="8" ry="11" fill="url(#face)" stroke="#8e9db2" stroke-width=".7"/>
+      <ellipse cx="74" cy="83" rx="4.6" ry="6.8" fill="url(#hole)"/>
+    </g>
+  </symbol>
+  <symbol id="i-sheet" viewBox="0 0 120 100">
+    <path d="M52 78 L112 62 L112 74 L56 92 Z" fill="url(#steel)" stroke="#7c8ca2" stroke-width=".6"/>
+    <ellipse cx="34" cy="50" rx="18" ry="36" fill="#5c6a7e"/>
+    <rect x="34" y="14" width="40" height="72" fill="url(#steel)"/>
+    <ellipse cx="74" cy="50" rx="18" ry="36" fill="url(#face)" stroke="#8e9db2" stroke-width=".8"/>
+    <ellipse cx="74" cy="50" rx="8" ry="16" fill="url(#hole)"/>
+  </symbol>
+  <symbol id="i-mark" viewBox="0 0 48 40">
+    <path d="M2 38 L18 4 L26 4 L10 38 Z" fill="url(#orange)"/><path d="M22 38 L34 14 L40 24 L32 38 Z" fill="#6685AE"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+</svg>
+<div class="shell">
+  <aside class="side" aria-label="منوی اصلی">
+    <div class="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><use href="#i-mark"/></svg><span>ماشین‌حساب<br>خط تولید<small>صنعت آلومینیوم</small></span></div>
+    <a class="side-item active" href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>همه محاسبات</a>
+    <button class="side-item" type="button" data-open-history><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/></svg>تاریخچه</button>
+    <a class="side-item" href="https://t.me/Samsakian" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>پشتیبانی تلگرام</a>
+    <div class="side-promo">با دقت بیشتر<br>تولید بهتر</div>
+  </aside>
+  <div class="col">
+    <header class="bar">
+      <button id="back" class="icon-btn" aria-label="بازگشت" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <h1 id="title">ماشین‌حساب خط تولید</h1>
+      <button id="hist-btn" class="icon-btn" aria-label="تاریخچه محاسبه‌ها">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/></svg>
+      </button>
+    </header>
+    <main id="app"></main>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="ناوبری">
+  <a class="nav-item active" href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>خانه</a>
+  <button class="nav-item" type="button" data-open-history><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/></svg>تاریخچه</button>
+  <a class="nav-item" href="https://t.me/Samsakian" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>تلگرام</a>
+</nav>
 <aside id="hist" class="drawer" hidden aria-label="تاریخچه">
   <div class="drawer-head">
     <h2>تاریخچه محاسبه‌ها</h2>
@@ -30,6 +276,201 @@
   </div>
   <ul id="hist-list"></ul>
 </aside>
-<script src="js/app.js"></script>
+<script>
+'use strict';
+const PI = Math.PI;
+const AL = 2.71;      // g/cm3
+const ST37 = 7.85;    // g/cm3
+
+/* ---- calculators ---- */
+const CALCS = [
+  { id:'navard-foil', group:'آلومینیوم', metal:'al', tag:'235', title:'نورد فویل', sub:'قطر لوله ۲۳۵ میلی‌متر',
+    type:'coil', od:235, density:AL },
+  { id:'navard-sard', group:'آلومینیوم', metal:'al', tag:'510', title:'نورد سرد', sub:'قطر لوله ۵۱۰ میلی‌متر',
+    type:'coil', od:510, density:AL },
+  { id:'boresh-76', group:'آلومینیوم', metal:'al', tag:'76', title:'برش ۷۶', sub:'قطر لوله ۷۶ میلی‌متر',
+    type:'coil', od:76, density:AL },
+  { id:'boresh-152', group:'آلومینیوم', metal:'al', tag:'152', title:'برش ۱۵۲', sub:'قطر لوله ۱۵۲ میلی‌متر',
+    type:'coil', od:152, density:AL },
+  { id:'pipe-steel', group:'لوله آهنی', metal:'fe', tag:'ST37', title:'وزن لوله آهنی', sub:'قطر داخلی ۷۶ یا ۱۵۲، فولاد ST37',
+    type:'pipe' },
+  { id:'backup-plate', group:'شین', metal:'plate', tag:'شین', title:'ضخامت شین زیر یک‌آپ‌رول', sub:'قطر بک‌آپ پایین و ورک رول',
+    type:'plate' },
+];
+
+/* ---- helpers ---- */
+const $ = (s, r=document) => r.querySelector(s);
+const fa = new Intl.NumberFormat('fa-IR', {maximumFractionDigits:2});
+function parseNum(v){
+  if (v == null) return NaN;
+  const map = {'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9,'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9};
+  let s = String(v).trim().replace(/[۰-۹٠-٩]/g, d => map[d]).replace(/[٫,،]/g, '.');
+  if (s === '' || !/^\d*\.?\d+$|^\d+\.$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+const fmt = (n, d) => n.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const store = {
+  get(k, def){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---- calculation functions (mm in, kg out) ---- */
+// annular cylinder: pi * t * (D + t) * width * density
+function ring(widthMm, tMm, dMm, density){ return PI * tMm * (dMm + tMm) * widthMm * density / 1e6; }
+
+/* ---- history ---- */
+function addHistory(entry){
+  const h = store.get('history', []);
+  h.unshift({ ...entry, at: Date.now() });
+  store.set('history', h.slice(0, 50));
+}
+function renderHistory(){
+  const h = store.get('history', []);
+  const ul = $('#hist-list'); ul.innerHTML = '';
+  if (!h.length){ ul.innerHTML = '<li class="empty-hist">هنوز محاسبه‌ای ثبت نشده. در هر صفحه دکمه «محاسبه» را بزنید.</li>'; return; }
+  const dt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {dateStyle:'short', timeStyle:'short'});
+  for (const e of h){
+    const li = document.createElement('li');
+    li.innerHTML = `<div class="row1"><span></span><span class="res"></span></div><div class="row2"></div>`;
+    li.querySelector('.row1 span').textContent = e.title;
+    li.querySelector('.res').textContent = e.result;
+    li.querySelector('.row2').textContent = `${e.inputs} · ${dt.format(e.at)}`;
+    ul.appendChild(li);
+  }
+}
+
+/* ---- views ---- */
+const app = $('#app'), title = $('#title'), back = $('#back');
+
+const ICON = { al:'i-coil', fe:'i-pipe', plate:'i-sheet' };
+const art = (metal, cls = '') => `<svg class="art ${cls}" viewBox="0 0 120 100" aria-hidden="true"><use href="#${ICON[metal]}"/></svg>`;
+
+function home(){
+  title.textContent = 'ماشین‌حساب خط تولید';
+  back.hidden = true;
+  let html = `<section class="hero">
+      <div class="hero-text"><h2 class="hero-title">ماشین‌حساب خط تولید</h2><p class="hero-sub">محاسبهٔ سریع و دقیق تولید و راندمان</p></div>
+      <svg class="hero-art" viewBox="0 0 120 100" aria-hidden="true"><use href="#i-coil"/></svg>
+    </section>`;
+  const groups = [];
+  for (const c of CALCS){
+    let g = groups.find(x => x.name === c.group);
+    if (!g){ g = { name: c.group, metal: c.metal, items: [] }; groups.push(g); }
+    g.items.push(c);
+  }
+  for (const g of groups){
+    html += `<section class="grp"><h2 class="group">${g.name}</h2><ul class="menu menu-${g.metal}">`;
+    for (const c of g.items){
+      html += `<li><a class="card" href="#/${c.id}" data-metal="${c.metal}">${art(c.metal)}
+        <span class="card-text"><span class="name">${c.title}</span><span class="sub">${c.sub}</span><span class="tag">${c.tag}</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></li>`;
+    }
+    html += '</ul></section>';
+  }
+  html += '<p class="foot">Developed by Sam Sakian · <a href="https://t.me/Samsakian" target="_blank" rel="noopener">تلگرام</a></p>';
+  app.innerHTML = html;
+  document.title = 'ماشین‌حساب خط تولید';
+}
+
+function field(id, label, unit, hint, value){
+  return `<div class="field"><label for="${id}">${label}${hint ? ` <span class="hint">${hint}</span>` : ''}</label>
+    <div class="input-wrap"><input id="${id}" inputmode="decimal" autocomplete="off" value="${value ?? ''}"><span class="unit">${unit}</span></div></div>`;
+}
+
+function calcPage(c){
+  title.textContent = c.title; back.hidden = false; document.title = c.title;
+  const saved = store.get('in:' + c.id, {});
+  let body = '';
+  if (c.type === 'coil'){
+    body = `<p class="note">لوله با قطر بیرونی ${c.od} میلی‌متر، فویل آلومینیوم روی آن پیچیده شده است.</p>` +
+      field('w', 'عرض فویل', 'میلی‌متر', '', saved.w) +
+      field('t', 'ضخامت لایه', 'میلی‌متر', '(از سطح لوله تا سطح کویل)', saved.t);
+  } else if (c.type === 'pipe'){
+    const d = saved.d || '76';
+    const def = d === '152' ? 4 : 2;
+    body = `<p class="note">وزن لوله آهنی ST37 با چگالی ۷٫۸۵ گرم بر سانتی‌متر مکعب.</p>
+      <div class="field"><label for="d">قطر داخلی لوله</label><div class="input-wrap"><select id="d">
+        <option value="76"${d==='76'?' selected':''}>۷۶ میلی‌متر</option><option value="152"${d==='152'?' selected':''}>۱۵۲ میلی‌متر</option></select></div></div>` +
+      field('w', 'عرض', 'میلی‌متر', '', saved.w) +
+      field('t', 'ضخامت', 'میلی‌متر', '(پیش‌فرض ۲ برای ۷۶ و ۴ برای ۱۵۲)', saved.t ?? def);
+  } else {
+    body = `<p class="note">قطر ایده‌آل بک‌آپ پایین ۵۵۰ و قطر ایده‌آل ورک رول ۲۳۰ میلی‌متر است.</p>` +
+      field('b', 'قطر بک‌آپ پایین', 'میلی‌متر', '', saved.b) +
+      field('r', 'قطر ورک رول', 'میلی‌متر', '', saved.r);
+  }
+  app.innerHTML = `<div class="page-head" data-metal="${c.metal}">${art(c.metal)}<div><div class="ph-title">${c.title}</div><div class="ph-sub">${c.sub}</div></div></div>
+    <form class="panel" novalidate>${body}
+    <div class="actions"><button class="btn" type="submit">محاسبه</button><button class="btn ghost" type="button" id="reset">پاک کردن</button></div></form>
+    <section class="readout empty" aria-live="polite"><div class="lbl">نتیجه</div><div class="val">—</div><div class="eq"></div></section>`;
+
+  const form = $('form'), out = $('.readout');
+  const val = id => parseNum($('#' + id)?.value);
+  const showErr = msg => { out.className = 'readout bad'; $('.val', out).textContent = msg; $('.eq', out).textContent = ''; };
+
+  if (c.type === 'pipe'){
+    $('#d').addEventListener('change', e => { $('#t').value = e.target.value === '152' ? 4 : 2; });
+  }
+
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    let result, unit, inputs, eq, keep;
+    if (c.type === 'coil'){
+      const w = val('w'), t = val('t');
+      if (isNaN(w) || isNaN(t) || w <= 0 || t <= 0) return showErr('لطفاً عرض و ضخامت را به‌صورت عدد مثبت وارد کنید');
+      result = fmt(ring(w, t, c.od, c.density), 1); unit = 'کیلوگرم';
+      inputs = `عرض ${fa.format(w)} · ضخامت ${fa.format(t)}`;
+      eq = `π × ${c.density} × (${c.od} + t) × t × عرض ÷ 1,000,000`; keep = {w:$('#w').value, t:$('#t').value};
+    } else if (c.type === 'pipe'){
+      const d = parseInt($('#d').value, 10), w = val('w'), t = val('t');
+      if (isNaN(w) || isNaN(t) || w <= 0 || t <= 0) return showErr('لطفاً عرض و ضخامت را به‌صورت عدد مثبت وارد کنید');
+      result = fmt(ring(w, t, d, ST37), 1); unit = 'کیلوگرم';
+      inputs = `قطر داخلی ${fa.format(d)} · عرض ${fa.format(w)} · ضخامت ${fa.format(t)}`;
+      eq = `π × ${ST37} × (${d} + t) × t × عرض ÷ 1,000,000`; keep = {d:String(d), w:$('#w').value, t:$('#t').value};
+    } else {
+      const b = val('b'), r = val('r');
+      if (isNaN(b) || isNaN(r)) return showErr('لطفاً مقادیر عددی معتبر وارد کنید');
+      const n = (550 - b) / 2 + (230 - r);
+      result = fmt(n, 2); unit = 'میلی‌متر';
+      inputs = `بک‌آپ ${fa.format(b)} · ورک رول ${fa.format(r)}`;
+      eq = '(550 − بک‌آپ) ÷ 2 + (230 − ورک رول)'; keep = {b:$('#b').value, r:$('#r').value};
+    }
+    out.className = 'readout';
+    $('.val', out).innerHTML = `${result}<small>${unit}</small>`;
+    $('.eq', out).textContent = eq;
+    store.set('in:' + c.id, keep);
+    addHistory({ id:c.id, title:c.title, inputs, result:`${result} ${unit === 'کیلوگرم' ? 'kg' : 'mm'}` });
+  });
+
+  $('#reset').addEventListener('click', () => {
+    form.querySelectorAll('input').forEach(i => i.value = '');
+    if (c.type === 'pipe') $('#t').value = $('#d').value === '152' ? 4 : 2;
+    store.set('in:' + c.id, {});
+    out.className = 'readout empty'; $('.val', out).textContent = '—'; $('.eq', out).textContent = '';
+  });
+}
+
+function route(){
+  const id = location.hash.replace(/^#\//, '');
+  const c = CALCS.find(x => x.id === id);
+  c ? calcPage(c) : home();
+  window.scrollTo(0, 0);
+}
+back.addEventListener('click', () => { location.hash = ''; });
+window.addEventListener('hashchange', route);
+
+/* history drawer */
+const drawer = $('#hist');
+$('#hist-btn').addEventListener('click', () => { renderHistory(); drawer.hidden = false; $('#hist-close').focus(); });
+$('#hist-close').addEventListener('click', () => { drawer.hidden = true; });
+$('#hist-clear').addEventListener('click', () => { if (confirm('تاریخچه پاک شود؟')) { store.set('history', []); renderHistory(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer.hidden = true; });
+
+route();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---- UI-only wiring for the new navigation ---- */
+document.querySelectorAll('[data-open-history]').forEach(b => b.addEventListener('click', () => $('#hist-btn').click()));
+
+</script>
 </body>
 </html>
