@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0B1426">
 <meta name="description" content="ماشین‌حساب وزن فویل آلومینیوم، لوله آهنی و شیم بک‌آپ">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>ماشین‌حساب خط تولید</title>
 <style>
 @font-face{font-family:"Vazirmatn";src:local("Vazirmatn"),local("Vazirmatn Variable"),local("Vazir");font-weight:100 900}
@@ -166,7 +166,7 @@ main{max-width:980px;margin:0 auto;padding:14px 14px 110px}
 .page-head .art-fe{width:110px}.page-head .art-plate{width:120px}
 .brand{padding:4px 2px 14px}.brand img{display:block;width:100%;height:auto}
 .brandbar{display:flex;justify-content:center;padding:4px 8px 14px}.brandbar img{height:38px;width:auto;max-width:100%}
-.side-promo{background:linear-gradient(180deg,#0a1224 0%,transparent 35%),url(city.jpg) center/cover;margin:auto -14px -18px;padding:90px 22px 22px;position:relative}
+.side-promo{background:linear-gradient(180deg,#0a1224 0%,transparent 35%),url(icons/city.jpg) center/cover;margin:auto -14px -18px;padding:90px 22px 22px;position:relative}
 .side-promo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a1224 5%,rgba(10,18,36,.1) 45%,rgba(10,18,36,.85));z-index:0}
 .side-promo{z-index:0}.side-promo>*{position:relative}
 @media (min-width:900px){
@@ -286,7 +286,7 @@ main{max-width:980px;margin:0 auto;padding:14px 14px 110px}
 </svg>
 <div class="shell">
   <aside class="side" aria-label="منوی اصلی">
-    <div class="brand"><img src="logo-omid.png" alt="Omid Alborz Steel &amp; Aluminium Complex"></div>
+    <div class="brand"><img src="icons/logo-omid.png" alt="Omid Alborz Steel &amp; Aluminium Complex"></div>
     <a class="side-item active" href="#"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>همه محاسبات</a>
     <button class="side-item" type="button" data-open-history><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2"/></svg>تاریخچه</button>
     <a class="side-item" href="https://t.me/Samsakian" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>پشتیبانی تلگرام</a>
@@ -384,15 +384,15 @@ function renderHistory(){
 /* ---- views ---- */
 const app = $('#app'), title = $('#title'), back = $('#back');
 
-const ICON = { al:'coil-a.png', fe:'pipes.png', plate:'sheet.png' };
+const ICON = { al:'icons/coil-a.png', fe:'icons/pipes.png', plate:'icons/sheet.png' };
 const art = (metal, cls = '') => `<img class="art art-${metal} ${cls}" src="${ICON[metal]}" alt="" decoding="async">`;
 
 function home(){
   title.textContent = 'ماشین‌حساب خط تولید';
   back.hidden = true;
-  let html = `<div class="brandbar"><img src="logo-omid.png" alt="Omid Alborz Steel &amp; Aluminium Complex"></div><section class="hero">
+  let html = `<div class="brandbar"><img src="icons/logo-omid.png" alt="Omid Alborz Steel &amp; Aluminium Complex"></div><section class="hero">
       <div class="hero-text"><h2 class="hero-title">ماشین‌حساب خط تولید</h2><p class="hero-sub">محاسبهٔ سریع و دقیق تولید و راندمان</p></div>
-      <img class="hero-img" src="hero.jpg" alt="" decoding="async">
+      <img class="hero-img" src="icons/hero.jpg" alt="" decoding="async">
     </section>`;
   const groups = [];
   for (const c of CALCS){
