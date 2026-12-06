@@ -1,4 +1,4 @@
-const CACHE = 'coil-calc-v7';
+const CACHE = 'coil-calc-v9';
 const CORE = ['./', 'index.html', 'manifest.webmanifest'];
 const MEDIA = ['icons/hero.jpg', 'icons/coil-a.png', 'icons/pipes.png', 'icons/sheet.png',
   'icons/logo-omid.png', 'icons/city.jpg', 'icons/icon-192.png', 'icons/icon-512.png'];

@@ -326,15 +326,15 @@ const ST37 = 7.85;    // g/cm3
 
 /* ---- calculators ---- */
 const CALCS = [
-  { id:'navard-foil', group:'آلومینیوم', metal:'al', tag:'235', title:'نورد فویل', sub:'قطر لوله ۲۳۵ میلی‌متر',
+  { id:'navard-foil', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'235', title:'نورد فویل', sub:'قطر لوله ۲۳۵ میلی‌متر',
     type:'coil', od:235, density:AL },
-  { id:'navard-sard', group:'آلومینیوم', metal:'al', tag:'510', title:'نورد سرد', sub:'قطر لوله ۵۱۰ میلی‌متر',
+  { id:'navard-sard', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'510', title:'نورد سرد', sub:'قطر لوله ۵۱۰ میلی‌متر',
     type:'coil', od:510, density:AL },
-  { id:'boresh-76', group:'آلومینیوم', metal:'al', tag:'76', title:'برش ۷۶', sub:'قطر لوله ۷۶ میلی‌متر',
+  { id:'boresh-76', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'76', title:'برش ۷۶', sub:'قطر لوله ۷۶ میلی‌متر',
     type:'coil', od:76, density:AL },
-  { id:'boresh-152', group:'آلومینیوم', metal:'al', tag:'152', title:'برش ۱۵۲', sub:'قطر لوله ۱۵۲ میلی‌متر',
+  { id:'boresh-152', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'152', title:'برش ۱۵۲', sub:'قطر لوله ۱۵۲ میلی‌متر',
     type:'coil', od:152, density:AL },
-  { id:'pipe-steel', group:'لوله آهنی', metal:'fe', tag:'ST37', title:'وزن لوله آهنی', sub:'قطر داخلی ۷۶ یا ۱۵۲، فولاد ST37',
+  { id:'pipe-steel', group:'محاسبه وزن لوله آهنی', metal:'fe', tag:'ST37', title:'وزن لوله آهنی', sub:'قطر داخلی ۷۶ یا ۱۵۲، فولاد ST37',
     type:'pipe' },
   { id:'backup-plate', group:'شیم', metal:'plate', tag:'شیم', title:'ضخامت شیم زیر بک‌آپ رول', sub:'قطر بک‌آپ پایین و ورک رول',
     type:'plate' },
@@ -426,7 +426,7 @@ function calcPage(c){
   if (c.type === 'coil'){
     body = `<p class="note">لوله با قطر بیرونی ${c.od} میلی‌متر، فویل آلومینیوم روی آن پیچیده شده است.</p>` +
       field('w', 'عرض فویل', 'میلی‌متر', '', saved.w) +
-      field('t', 'ضخامت لایه', 'میلی‌متر', '(از سطح لوله تا سطح کویل)', saved.t);
+      field('t', 'شعاع آلومینیوم', 'میلی‌متر', '(از سطح لوله تا سطح کویل)', saved.t);
   } else if (c.type === 'pipe'){
     const d = saved.d || '76';
     const def = d === '152' ? 4 : 2;
@@ -458,9 +458,9 @@ function calcPage(c){
     let result, unit, inputs, eq, keep;
     if (c.type === 'coil'){
       const w = val('w'), t = val('t');
-      if (isNaN(w) || isNaN(t) || w <= 0 || t <= 0) return showErr('لطفاً عرض و ضخامت را به‌صورت عدد مثبت وارد کنید');
+      if (isNaN(w) || isNaN(t) || w <= 0 || t <= 0) return showErr('لطفاً عرض و شعاع را به‌صورت عدد مثبت وارد کنید');
       result = fmt(ring(w, t, c.od, c.density), 1); unit = 'کیلوگرم';
-      inputs = `عرض ${fa.format(w)} · ضخامت ${fa.format(t)}`;
+      inputs = `عرض ${fa.format(w)} · شعاع ${fa.format(t)}`;
       eq = `π × ${c.density} × (${c.od} + t) × t × عرض ÷ 1,000,000`; keep = {w:$('#w').value, t:$('#t').value};
     } else if (c.type === 'pipe'){
       const d = parseInt($('#d').value, 10), w = val('w'), t = val('t');
