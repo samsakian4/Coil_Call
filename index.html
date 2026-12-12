@@ -332,9 +332,9 @@ const CALCS = [
     type:'coil', od:510, density:AL },
   { id:'boresh-76', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'76', title:'برش ۷۶', sub:'قطر لوله ۷۶ میلی‌متر',
     type:'coil', od:76, density:AL },
-  { id:'boresh-152', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'152', title:'برش ۱۵۲', sub:'قطر لوله ۱۵۲ میلی‌متر',
-    type:'coil', od:152, density:AL },
-  { id:'pipe-steel', group:'محاسبه وزن لوله آهنی', metal:'fe', tag:'ST37', title:'وزن لوله آهنی', sub:'قطر داخلی ۷۶ یا ۱۵۲، فولاد ST37',
+  { id:'boresh-152', group:'محاسبه وزن خالص آلومینیوم', metal:'al', tag:'152', title:'برش ۱۵۲', sub:'قطر لوله ۱۵۳ میلی‌متر',
+    type:'coil', od:153, density:AL },
+  { id:'pipe-steel', group:'محاسبه وزن لوله آهنی', metal:'fe', tag:'ST37', title:'وزن لوله آهنی', sub:'قطر داخلی ۷۶ یا ۱۵۳، فولاد ST37',
     type:'pipe' },
   { id:'backup-plate', group:'شیم', metal:'plate', tag:'شیم', title:'ضخامت شیم زیر بک‌آپ رول', sub:'قطر بک‌آپ پایین و ورک رول',
     type:'plate' },
@@ -428,13 +428,13 @@ function calcPage(c){
       field('w', 'عرض فویل', 'میلی‌متر', '', saved.w) +
       field('t', 'شعاع آلومینیوم', 'میلی‌متر', '(از سطح لوله تا سطح کویل)', saved.t);
   } else if (c.type === 'pipe'){
-    const d = saved.d || '76';
-    const def = d === '152' ? 4 : 2;
+    const d = saved.d === '152' ? '153' : (saved.d || '76');
+    const def = d === '153' ? 4 : 2;
     body = `<p class="note">وزن لوله آهنی ST37 با چگالی ۷٫۸۵ گرم بر سانتی‌متر مکعب.</p>
       <div class="field"><label for="d">قطر داخلی لوله</label><div class="input-wrap"><select id="d">
-        <option value="76"${d==='76'?' selected':''}>۷۶ میلی‌متر</option><option value="152"${d==='152'?' selected':''}>۱۵۲ میلی‌متر</option></select></div></div>` +
+        <option value="76"${d==='76'?' selected':''}>۷۶ میلی‌متر</option><option value="153"${d==='153'?' selected':''}>۱۵۳ میلی‌متر</option></select></div></div>` +
       field('w', 'عرض', 'میلی‌متر', '', saved.w) +
-      field('t', 'ضخامت', 'میلی‌متر', '(پیش‌فرض ۲ برای ۷۶ و ۴ برای ۱۵۲)', saved.t ?? def);
+      field('t', 'ضخامت', 'میلی‌متر', '(پیش‌فرض ۲ برای ۷۶ و ۴ برای ۱۵۳)', saved.t ?? def);
   } else {
     body = `<p class="note">قطر ایده‌آل بک‌آپ پایین ۵۵۰ و قطر ایده‌آل ورک رول ۲۳۰ میلی‌متر است.</p>` +
       field('b', 'قطر بک‌آپ پایین', 'میلی‌متر', '', saved.b) +
@@ -450,7 +450,7 @@ function calcPage(c){
   const showErr = msg => { out.className = 'readout bad'; $('.val', out).textContent = msg; $('.eq', out).textContent = ''; };
 
   if (c.type === 'pipe'){
-    $('#d').addEventListener('change', e => { $('#t').value = e.target.value === '152' ? 4 : 2; });
+    $('#d').addEventListener('change', e => { $('#t').value = e.target.value === '153' ? 4 : 2; });
   }
 
   form.addEventListener('submit', ev => {
@@ -485,7 +485,7 @@ function calcPage(c){
 
   $('#reset').addEventListener('click', () => {
     form.querySelectorAll('input').forEach(i => i.value = '');
-    if (c.type === 'pipe') $('#t').value = $('#d').value === '152' ? 4 : 2;
+    if (c.type === 'pipe') $('#t').value = $('#d').value === '153' ? 4 : 2;
     store.set('in:' + c.id, {});
     out.className = 'readout empty'; $('.val', out).textContent = '—'; $('.eq', out).textContent = '';
   });
